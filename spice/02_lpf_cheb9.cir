@@ -1,0 +1,25 @@
+* ФНЧ Чебышева 1-го рода 9-го порядка (fp=9.2 МГц, Ap=0.1 дБ, Q_L=100 на 9 МГц)
+* Проверка АЧХ (dB(2*V(OUT))) и ФЧХ (ph(V(OUT)))
+
+V1 SRC 0 AC 1 0
+R_G SRC IN 50
+
+C1 IN 0 413.69p
+L2 IN N2 1.2478u
+R_L2 N2 N2R 0.7056
+C3 N2R 0 738.53p
+L4 N2R N4 1.3984u
+R_L4 N4 N4R 0.7908
+C5 N4R 0 763.03p
+L6 N4R N6 1.3984u
+R_L6 N6 N6R 0.7908
+C7 N6R 0 738.53p
+L8 N6R N8 1.2478u
+R_L8 N8 OUT 0.7056
+C9 OUT 0 413.69p
+
+R_LOAD OUT 0 50
+
+.AC LIN 1001 1MEG 25MEG
+.PROBE
+.END

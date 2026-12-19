@@ -1,0 +1,40 @@
+* ОУМ класса B на транзисторе IRF520 (f0 = 9 МГц, E0 = 32 В, Pвых = 42 Вт)
+* Примечание: в Micro-Cap можно заменить встроенную .MODEL на библиотечный компонент IRF520,
+* предварительно сняв его ВАХ (п. 7.1 Пособия) и уточнив S_гр, S и E'c0.
+
+.MODEL IRF520_SIM NMOS (LEVEL=1 VTO=3.8 KP=2.6 RD=0.15 RS=0.05 CBD=150p CGSO=360p CGDO=34p)
+
+* Источник возбуждения (Rg = 50 Ом, амплитуда ЭДС 2*Uвх = 4.184 В)
+V_EXC EXC 0 SIN(0 4.184 9MEG)
+R_G EXC IN_MATCH 50
+
+* Входная согласующая цепь (Zвх = 24.56 - j25.00 Ом -> 50 Ом на 9 МГц)
+C_SOGL_IN IN_MATCH 0 360p
+L_SOGL_IN IN_MATCH G_CP 0.8855u
+C_P_IN G_CP GATE 220n
+R_SH GATE 0 50
+
+* Цепь смещения затвора (E_см = 3.8 В)
+V_CM BIAS 0 3.8
+C_BL_G BIAS 0 470n
+L_BL_G BIAS GATE 10u
+
+* Транзистор ОУМ
+M1 DRAIN GATE 0 0 IRF520_SIM
+
+* Цепь питания стока (E0 = 32 В)
+V_DD VDD 0 32
+C_BL_D VDD 0 470n
+L_DR VDD DRAIN 10u
+
+* Выходная разделительная емкость и Г-звено согласования (10.53 Ом -> 50 Ом)
+C_P_OUT DRAIN OUT_1 220n
+L_OUT_SOGL OUT_1 OUT_2 0.3605u
+R_LOUT OUT_2 OUT_3 0.204
+C_OUT_SOGL OUT_3 0 684.75p
+R_LOAD OUT_3 0 50
+
+.TRAN 1n 3u 2u 0.5n
+.FOUR 9MEG V(OUT_3)
+.PROBE
+.END
